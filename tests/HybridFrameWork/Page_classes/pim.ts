@@ -1,6 +1,6 @@
 import{Page} from '@playwright/test'
 import{WebPage} from '../CommonData/CommonUI'
-import json from 'fs'
+import Json from '../PageLocators/pim.json'
 export class  PIM{
     web : WebPage
     page : Page
@@ -8,21 +8,17 @@ export class  PIM{
     this.page = page
     this.web = new WebPage(page)
     }
-    Json(){
-        let Jdata : any = JSON.parse(json.readFileSync('./PageLocators/pim.json','utf-8'))
-        return Jdata
-    }
    async verifyLogo(){
-    await this.web.visible(this.Json().DLogo)
+    await this.web.visible(Json.DLogo)
     
     }
     async GetText(){
-    await this.web.gettext(this.Json().Text)
+    await this.web.gettext(Json.Text)
     }
    async PIMHover(){
-     await   this.web.hoverData(this.Json().Hover)
+     await   this.web.hoverData(Json.Hover)
     }
    async AddEmp(){
-     await   this.web.clickData(this.Json().click)
+     await   this.web.clickData(Json.click)
     }
 }

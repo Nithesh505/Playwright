@@ -1,37 +1,30 @@
 import {Page} from '@playwright/test'
 import {WebPage} from '../CommonData/CommonUI'
-import jdata from 'fs'
+import ConigJson from '../confrigation/config.json'
+import jdata from '../PageLocators/home.json'
 export class homepage{
     web : WebPage
     constructor(page : Page){
        this.web  = new WebPage(page)
     }
-    json(){
-        let JsonData = JSON.parse(jdata.readFileSync('./PageLocators/home.json','utf-8'))
-        return JsonData
-    }
-    ConigJson(){
-        let JsonData = JSON.parse(jdata.readFileSync('./confrigation/config.json','utf-8'))
-        return JsonData
-    }
     async verifyTittle(){
-        await this.web.vrifyTittle(this.json().htittle)
+        await this.web.vrifyTittle(jdata.htittle)
     }
     async myapp(){
-    await this.web.launch(this.ConigJson().URL) 
+    await this.web.launch(ConigJson.URL) 
     }
     async checkLogo(){
-        await this.web.visible(this.json().himage)
+        await this.web.visible(jdata.himage)
     }
     async getText(){
-        await this.web.gettext(this.json().htext)
+        await this.web.gettext(jdata.htext)
     }
     async EnterText(){
-    await this.web.enterData(this.json().XUN,this.ConigJson().UserName)
-    await this.web.enterData(this.json().XUP,this.ConigJson().Password)
+    await this.web.enterData(jdata.XUN,ConigJson.UserName)
+    await this.web.enterData(jdata.XUP,ConigJson.Password)
     }
     async Click(){
-        await this.web.clickData(this.json().XLOGIN)
+        await this.web.clickData(jdata.XLOGIN)
     }
     
 
