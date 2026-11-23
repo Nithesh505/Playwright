@@ -7,11 +7,11 @@ export class homepage{
        this.web  = new WebPage(page)
     }
     json(){
-        let JsonData = JSON.parse(jdata.readFileSync('../PageLocators/home.json','utf-8'))
+        let JsonData = JSON.parse(jdata.readFileSync('./PageLocators/home.json','utf-8'))
         return JsonData
     }
     ConigJson(){
-        let JsonData = JSON.parse(jdata.readFileSync('../confrigation/config.json','utf-8'))
+        let JsonData = JSON.parse(jdata.readFileSync('./confrigation/config.json','utf-8'))
         return JsonData
     }
     async verifyTittle(){

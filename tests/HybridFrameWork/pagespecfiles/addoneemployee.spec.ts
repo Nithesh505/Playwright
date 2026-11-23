@@ -28,7 +28,7 @@ test.describe('Add one Employee',async()=>{
   
   test("Adding One Employee",async({page})=>{
     test.setTimeout(9000000)
-    let xlData : any = xl('../ExcelData/Emplnfo.xlsx','EmpData')
+    let xlData : any = xl('./ExcelData/Emplnfo.xlsx','EmpData')
 
    await HomePage.verifyTittle()
    

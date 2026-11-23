@@ -9,7 +9,7 @@ export class  PIM{
     this.web = new WebPage(page)
     }
     Json(){
-        let Jdata : any = JSON.parse(json.readFileSync('../PageLocators/pim.json','utf-8'))
+        let Jdata : any = JSON.parse(json.readFileSync('./PageLocators/pim.json','utf-8'))
         return Jdata
     }
    async verifyLogo(){
