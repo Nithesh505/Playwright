@@ -1,1 +1,0 @@
-start http://127.0.0.1/orangehrm-2.5.0.2/
