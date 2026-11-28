@@ -6,7 +6,7 @@ export class CheckOutFinal{
     constructor(page : Page){
         this.page = page
         this.backToProducctsButton = page.locator('#back-to-products')
-        this.PdfButton = page.locator('#generate-pdf-order')
+        this.PdfButton = page.locator('#generate-pdf-orde')
     }
    
     
